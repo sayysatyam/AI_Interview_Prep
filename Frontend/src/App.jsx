@@ -32,11 +32,28 @@ import Payment from "./components/PaymentPage/Payment";
 const ProtectedRoutes = ({ children }) => {
   const { isAuthenticated, user } = userAuthStore();
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return (
+      <div className="relative min-h-[60vh]">
+        {/* Background page */}
+        <div className="pointer-events-none select-none blur-[3px]">
+          {children}
+        </div>
+
+        {/* Login overlay */}
+        <div className="fixed inset-0 z-1000 flex items-center justify-center overflow-hidden bg-black/50 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md">
+            <Login />
+          </div>
+        </div>
+      </div>
+    );
   }
   if (!user?.isVerified) {
     return <Navigate to="/verify-email" replace />;
   }
+ 
+  
+
   return children;
 };
 
@@ -148,8 +165,7 @@ const App = () => {
           <Route
             path="/startInterview"
             element={
-                <InterviewStartPage />
-      
+                <InterviewStartPage/>
             }
           />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -159,7 +175,9 @@ const App = () => {
           <Route path="/evaluation" element={<ProtectedRoutes>
             <AfterSubmitInterview />
           </ProtectedRoutes>} />
-          <Route path="/code" element={<CodeStart />} />
+          <Route path="/code" element={
+            <CodeStart/>
+         } />
           <Route path="/startCode/:id" element={<ProtectedRoutes>
             <StartCodingInterview />
           </ProtectedRoutes>} />

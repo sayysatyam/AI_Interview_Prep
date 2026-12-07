@@ -4,7 +4,6 @@ import { Loader } from "lucide-react";
 import { userAuthStore } from "../../../AuthStore/user";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useRef } from "react";
-import toast from "react-hot-toast";
 const CodeStart = () => {
   const navigate = useNavigate();
   const location = useLocation();

@@ -54,7 +54,7 @@ const Login = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#F0EBE3] flex items-center justify-center px-4 sm:px-6 py-4 overflow-hidden">
+    <div className=" flex w-full items-center justify-center bg-transparent">
       <motion.div
         initial={{ opacity: 0, y: -40, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -62,12 +62,14 @@ const Login = () => {
         className="w-full max-w-md bg-white rounded-2xl shadow-2xl border-2 border-gray-200 p-5 sm:p-6 max-h-[95vh] overflow-y-auto"
       >
 
-         <button
-                  onClick={() => navigate(-1)}
-                  className="flex items-center gap-2 rounded-full border border-[#D9D0C3] bg-white/70 p-2.5 text-sm font-medium transition hover:bg-white mb-2 cursor-pointer"
-                >
-                  <FaArrowLeft size={17} />
-                </button>
+            <div className="flex w-full justify-end mb-2">
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center justify-center rounded-xl border border-[#D9D0C3] bg-white/70 p-2.5 text-sm transition hover:bg-white cursor-pointer"
+        >
+          <X size={24} />
+        </button>
+      </div>
         <div className="flex items-center justify-center gap-2 mb-2">
           <div className="p-2 bg-green-800/30 rounded-full flex items-center justify-center text-white">
             <FaRobot size={24} />

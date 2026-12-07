@@ -24,9 +24,6 @@ const codeQuesGenerator = async (req, res) => {
 
     const quesNo = 5;
 
-    // ==================================================
-    // BASIC VALIDATION
-    // ==================================================
 
     if (!prompt || !prompt.trim()) {
       return res.status(400).json({
@@ -977,12 +974,19 @@ Empty input is allowed when valid for the problem.`,
     // PARALLEL AI GENERATION
     // ==================================================
 
+       // ==================================================
+    // CONTROLLED PARALLEL AI GENERATION
+    // ==================================================
+
     const aiStart = Date.now();
 
-    console.log("Starting 5 parallel AI question generations...");
+    const CONCURRENCY = 2;
 
-    const results = await Promise.all(
-      [
+    console.log(
+      `Starting 5 parallel AI question generations with concurrency ${CONCURRENCY}...`,
+    );
+
+    const questionRequests = [
         {
           number: 1,
           instruction: `
@@ -1026,10 +1030,47 @@ DO NOT return null for redirectUrl."`,
 
 DO NOT return null for redirectUrl."`,
         },
-      ].map(({ number, instruction }) =>
-        generateWithRetry(number, instruction),
+    ];
+
+    const results = new Array(questionRequests.length);
+
+    let nextIndex = 0;
+    let failure = null;
+
+    const worker = async () => {
+      while (!failure && nextIndex < questionRequests.length) {
+
+        const index = nextIndex++;
+
+        const { number, instruction } = questionRequests[index];
+
+        try {
+          console.log(`Question ${number}: generation started`);
+
+          results[index] = await generateWithRetry(
+            number,
+            instruction,
+          );
+
+          console.log(`Question ${number}: generation completed`);
+
+        } catch (error) {
+          failure = failure || error;
+          return;
+        }
+      }
+    };
+
+    await Promise.all(
+      Array.from(
+        { length: CONCURRENCY },
+        () => worker(),
       ),
     );
+
+    if (failure) {
+      throw failure;
+    }
 
     console.log(`Parallel AI Time: ${Date.now() - aiStart} ms`);
 

@@ -28,6 +28,7 @@ app.use(
     credentials: true,
   })
 );
+
 connectMongoDb(process.env.MONGO_URL);
 connectRedis();
 

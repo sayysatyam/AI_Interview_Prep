@@ -12,10 +12,12 @@ import {
 import React, { useEffect, useState } from "react";
 import { AIuseStore } from "../../AuthStore/AIStore";
 import { useNavigate } from "react-router-dom";
+import { userAuthStore } from "../../AuthStore/user";
 
 const InterviewStartPage = () => {
   const navigate = useNavigate();
   const { getResumeData, ResumeData, isLoading, error,resetResumeData,generateQuestion,isQuesLoading,isExistingInterviewSession} = AIuseStore();
+  const {clearError} = userAuthStore();
   const [File, setFile] = useState("");
   const [JobRole, setJobRole] = useState("");
   const [ExperienceYear, setExperienceYear] = useState("0 – 1 year (Fresher)");
@@ -25,6 +27,12 @@ const InterviewStartPage = () => {
     const [NumberofQues, setNumberofQues] = useState(5);
     const [localErrorForQues, setlocalErrorForQues] = useState(null);
 const [coolDown, setcoolDown] = useState(null);
+const [isError, setisError] = useState(null);
+  
+    
+    useEffect(()=>{
+      clearError();
+    },[]);
 
   useEffect(() => {
     if (!JobRole && ResumeData?.experience_fit) {
